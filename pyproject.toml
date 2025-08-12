@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voiceextract"
+version = "0.1.0"
+description = "A CLI tool to extract vocals and accompaniment from audio/video files."
+authors = [
+    { name = "Abu-AM" }
+]
+dependencies = [
+    "pydub",
+    "spleeter"
+]
+requires-python = "==3.7.*"
+
+[project.scripts]
+voiceextract = "voiceextract:main" 
