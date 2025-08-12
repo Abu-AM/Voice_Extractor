@@ -1,0 +1,64 @@
+# Voice Extractor Configuration File
+# This file contains default settings for the Voice Extractor tool
+
+# Default processing settings
+processing:
+  default_chunk_length: 10  # minutes
+  default_model: "spleeter:2stems"
+  keep_intermediate: false
+  max_chunk_length: 60  # maximum chunk length in minutes
+  min_chunk_length: 1   # minimum chunk length in minutes
+
+# Audio quality settings
+audio:
+  output_format: "wav"
+  sample_rate: 44100
+  channels: 2
+  bit_depth: 16
+
+# Video settings
+video:
+  default_video_codec: "copy"  # copy, libx264, libvpx-vp9
+  default_audio_codec: "aac"   # aac, libopus, mp3
+  webm_video_codec: "libvpx-vp9"
+  webm_audio_codec: "libopus"
+  webm_video_bitrate: "2M"
+
+# Spleeter model settings
+spleeter:
+  available_models:
+    - "spleeter:2stems"
+    - "spleeter:4stems"
+    - "spleeter:5stems"
+  default_model: "spleeter:2stems"
+  model_descriptions:
+    spleeter:2stems: "Separates vocals and accompaniment"
+    spleeter:4stems: "Separates vocals, drums, bass, and other"
+    spleeter:5stems: "Separates vocals, drums, bass, piano, and other"
+
+# Performance settings
+performance:
+  enable_progress_bars: true
+  enable_verbose_logging: false
+  memory_limit_mb: 4096  # 4GB default memory limit
+  parallel_processing: false  # Enable when implemented
+
+# Output settings
+output:
+  create_logs: true
+  log_level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  timestamp_outputs: false
+  organize_by_date: false
+
+# FFmpeg settings
+ffmpeg:
+  overwrite_output: true
+  quiet_mode: false
+  show_progress: true
+  threads: 0  # 0 = auto-detect
+
+# Development settings
+development:
+  enable_debug_mode: false
+  save_intermediate_files: false
+  performance_metrics: false
